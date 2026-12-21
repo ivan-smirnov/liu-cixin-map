@@ -7,7 +7,7 @@
 .row{position:sticky;top:0;z-index:1;background:#142336;box-shadow:0 -18px 0 0 #142336,0 5px 8px #142336}.row:has(button:disabled+button:disabled){display:none}
 @media(max-width:730px) and (orientation:portrait){h1{font-size:clamp(16px,4.7vw,20px)}}
 </style>
-<header><div><small>Лю Цысинь · Карта трилогии</small><h1>Воспоминания о прошлом Земли</h1></div><nav aria-label="Режим"></nav><div class=tools><div class=filters><select id=p aria-label="Герой"></select><select id=t aria-label="Идея"></select></div><button id=reset hidden>Сбросить</button></div></header>
+<header><div><small>Лю Цысинь · Ризома трилогии</small><h1>Воспоминания о прошлом Земли</h1></div><nav aria-label="Режим"></nav><div class=tools><div class=filters><select id=p aria-label="Герой"></select><select id=t aria-label="Идея"></select></div><button id=reset hidden>Сбросить</button></div></header>
 <main><svg aria-label="Связи трилогии"></svg><aside><div class=row><button id=back>← Назад</button><button id=home>К обзору</button></div><article aria-live=polite></article></aside></main>
 <footer><div id=legend></div><div id=status></div></footer>
 <script>
@@ -131,13 +131,13 @@ let m=state.m,html=''
 if(i<0){
 if(m)html='<small>'+modes[m]+'</small><h2>'+(m===1?'Чей путь проследить?':'Какую идею разобрать?')+'</h2><p class=muted>Выбери точку, чтобы увидеть эпизоды. Наведи на линию, чтобы узнать, что связывает пару.</p>'+names[m].map((n,k)=>'<button class=link onclick="choose('+k+')">'+n+(m===1?'<span>'+roles[k]+'</span>':'')+'</button>').join('')
 else if(filtered()){let list=data.filter(matches);html='<small>Совпадения</small><h2>'+[state.p,state.t].filter(Boolean).join(' · ')+'</h2>'+(list.length?list.map(d=>entry(d.i)).join(''):'<p>В этой подборке нет эпизодов с таким сочетанием. Сними один из фильтров.</p>')}
-else html='<small>Как читать карту</small><h2>С чего начать?</h2><p>Точки обозначают события. Связи показывают, что повлияло на дальнейший ход истории. Расстояние между точками не означает время.</p><p class=muted>Выбери точку или линию. Щелчок по точке закрепит её, пока ты изучаешь соседние события.</p><h3>Начало трилогии</h3>'+entry(0,'Что заставило Е Вэньцзе искать помощи за пределами Земли?')+'<h3>Поворотный момент</h3>'+entry(11,'Как угроза двум мирам на время спасает оба?')+'<h3>Финал</h3>'+entry(21,'Что побуждает Чэн Синь покинуть убежище?')+'<p class=muted><a href="map.html#sources">Исходная карта и источники</a></p>'
+else html='<small>Как читать ризому</small><h2>С чего начать?</h2><p>Точки обозначают события. Связи показывают, что повлияло на дальнейший ход истории. Расстояние между точками не означает время.</p><p class=muted>Выбери точку или линию. Щелчок по точке закрепит её, пока ты изучаешь соседние события.</p><h3>Начало трилогии</h3>'+entry(0,'Что заставило Е Вэньцзе искать помощи за пределами Земли?')+'<h3>Поворотный момент</h3>'+entry(11,'Как угроза двум мирам на время спасает оба?')+'<h3>Финал</h3>'+entry(21,'Что побуждает Чэн Синь покинуть убежище?')+'<details class="muted" id="sources"><summary style="cursor:pointer">Источники и оговорки</summary><p>Включены развязки всех трёх романов.</p><p>В основе — <a href="https://eksmo.ru/book/komplekt-trilogiya-vospominaniya-o-proshlom-zemli-ITD1459716/">три романа в издании «Эксмо»</a>. Для русских имён и терминов использованы <a href="https://eksmo.ru/personages/shi-tsyan-ID654/">карточка Ши Цяна</a>, фрагменты <a href="https://www.litres.ru/book/lu-cysin/temnyy-les-28058670/chitat-onlayn/">«Тёмного леса»</a> и <a href="https://www.litres.ru/book/lu-cysin/vechnaya-zhizn-smerti-70929145/chitat-onlayn/">«Вечной жизни Смерти»</a> на Литрес, <a href="https://knizhnik.org/lju-czysin/vechnaja-zhizn-smerti/24">эпизод погони</a>.</p><p>Сюжет сверен по англоязычным синопсисам романов на Wikipedia — <a href="https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)">I</a> · <a href="https://en.wikipedia.org/wiki/The_Dark_Forest">II</a> · <a href="https://en.wikipedia.org/wiki/Death%27s_End">III</a>. Полной постраничной сверки нет. Экранизации не использованы. Выбор связей и блоки «Как это можно понять» — интерпретация.</p></details>'
 }else if(m){
 html='<small>'+modes[m]+'</small><h2>'+names[m][i]+'</h2>'+(m===1?'<p class=muted>'+roles[i]+'</p>':'')+'<p>'+(m===1?profiles:topics)[i]+'</p><h3>Связанные эпизоды</h3>'+group(m,i).map(d=>entry(d.i)).join('')
 }else{
 let d=data[i],before=[],after=[]
 edges.forEach(([a,b],j)=>{if(i===b)before.push(entry(a,why[j],'← '));if(i===a)after.push(entry(b,why[j],'→ '))})
-html='<small style="color:'+colors[d.book]+'">'+books[d.book]+' · '+d.era+'</small><h2>'+d.title+'</h2>'+tags(d,1)+'<h3>Что произошло</h3><p>'+d.fact+'</p>'+tags(d,2)+'<h3>Почему</h3>'+(before.join('')||'<p>Гибель отца во время Культурной революции — отправная точка этой карты.</p>')+'<h3>К чему привело</h3>'+(after.join('')||'<p>Получит ли Вселенная достаточно массы для нового цикла, остаётся неизвестным.</p>')+'<h3>Как это можно понять</h3><p class=reading>'+d.note+'</p>'
+html='<small style="color:'+colors[d.book]+'">'+books[d.book]+' · '+d.era+'</small><h2>'+d.title+'</h2>'+tags(d,1)+'<h3>Что произошло</h3><p>'+d.fact+'</p>'+tags(d,2)+'<h3>Почему</h3>'+(before.join('')||'<p>Гибель отца во время Культурной революции — отправная точка этой истории.</p>')+'<h3>К чему привело</h3>'+(after.join('')||'<p>Получит ли Вселенная достаточно массы для нового цикла, остаётся неизвестным.</p>')+'<h3>Как это можно понять</h3><p class=reading>'+d.note+'</p>'
 }
 tip.innerHTML=html;$('aside').scrollTop=0
 }
@@ -146,4 +146,3 @@ document.onkeydown=e=>{if(e.key==='Escape')svg.onclick();if(e.altKey&&e.key==='A
 if(location.hash==='#heroes')state.m=1
 render();new ResizeObserver(draw).observe(svg)
 </script></html>
-
